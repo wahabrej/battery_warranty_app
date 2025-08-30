@@ -1,0 +1,97 @@
+plugins {
+    id "com.android.application"
+    id 'com.google.gms.google-services' // Firebase services
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+// Add this at the top of build.gradle
+def flutterVersionName = '1.0.0' // Default value
+def flutterVersionCode = 1
+
+// Read version from pubspec.yaml
+def pubspec = file("../../pubspec.yaml")
+if (pubspec.exists()) {
+    def versionLine = pubspec.readLines().find { it.startsWith("version:") }
+    if (versionLine != null) {
+        def versionParts = versionLine.replace("version:", "").trim().split("\\+")
+        flutterVersionName = versionParts[0]
+        flutterVersionCode = versionParts.length > 1 ? versionParts[1].toInteger() : 1
+    }
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace = "net.ddns.energybackend.masterenergy"
+    project.archivesBaseName = 'Master Energy'
+    compileSdk = 35
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId = "net.ddns.energybackend.masterenergy"
+        minSdk = 23
+        targetSdk = 35
+        versionCode flutterVersionCode
+        versionName flutterVersionName
+    }
+
+    // 🔹 Load signing details from key.properties
+//    def keystoreProperties = new Properties()
+//    def keystorePropertiesFile = rootProject.file("key.properties")
+//    if (keystorePropertiesFile.exists()) {
+//        keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+//    }
+
+//    signingConfigs {
+//        release {
+//            storeFile file("key.jks")
+//            storePassword "shakin"
+//            keyAlias "shakin"
+//            keyPassword "shakin"
+//        }
+//    }
+//    buildTypes {
+//        release {
+//            signingConfig signingConfigs.release
+//        }
+//    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+}

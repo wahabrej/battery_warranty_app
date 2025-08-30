@@ -1,0 +1,1 @@
+/Users/nahid/Documents/battery_warranty_app_flutter/build/app/intermediates/cxx/RelWithDebInfo/6t1f725c/obj/arm64-v8a

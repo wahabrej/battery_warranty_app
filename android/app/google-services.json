@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "354331439483",
+    "project_id": "battarywarenty",
+    "storage_bucket": "battarywarenty.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:354331439483:android:7f6dd9426e1963bcb54dde",
+        "android_client_info": {
+          "package_name": "net.ddns.energybackend.masterenergy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCo6NvtqzmZX6HqWP1b7LfrQ5OeyaKDczo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

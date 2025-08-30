@@ -1,0 +1,2 @@
+/Users/nahid/StudioProjects/battery_warranty_app_flutter/android/app/.cxx/RelWithDebInfo/625jn5i1/x86/CMakeFiles/edit_cache.dir
+/Users/nahid/StudioProjects/battery_warranty_app_flutter/android/app/.cxx/RelWithDebInfo/625jn5i1/x86/CMakeFiles/rebuild_cache.dir
